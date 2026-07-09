@@ -55,9 +55,7 @@ const TypewriterOnScroll = ({
   );
 };
 
-// 2. Parallax Section Wrapper (FIXED)
-// The wrapper now acts only as the scroll target. 
-// All height and flex properties are applied directly to the animated motion.div so children map correctly to the edges.
+// 2. Parallax Section Wrapper
 const ParallaxSection = ({
   children,
   className,
@@ -93,38 +91,40 @@ const projects = [
     colSpan: 'md:col-span-8',
     aspect: 'aspect-[4/3]',
     img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=2070&auto=format&fit=crop',
+    link: 'https://dj-seven-hazel.vercel.app/',
   },
   {
-    title: 'Little ville',
-    category: '/MOTION',
+    title: 'Otieno',
+    category: '/UI/UX & CRO',
     year: '2026',
-    desc: 'Digital Content & Animated Campaigns',
+    desc: 'Beauty E-Commerce Homepage & CRO Strategy',
     colSpan: 'md:col-span-4',
     aspect: 'aspect-[4/5]',
-    img: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2070&auto=format&fit=crop',
+    img: 'images/projects/P2-2.png',
+    link: '/work/otieno',
   },
   {
-    title: 'Cashfree',
-    category: '/FINTECH',
+    title: 'Artificium',
+    category: '/AI WORKSPACE',
     year: '2026',
-    desc: 'International Payment Gateway Logic',
+    desc: 'AI Collaboration Platform for Creative Teams',
     colSpan: 'md:col-span-8',
     aspect: 'aspect-[4/3]',
-    img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop',
+    img: 'https://images.unsplash.com/photo-1618761714954-0b8cd0026356?q=80&w=2070&auto=format&fit=crop',
+    link: '/work/artificium',
   },
   {
-    title: 'Dcb neo',
+    title: 'FinoBird',
     category: '/FINTECH',
-    year: '2025',
-    desc: 'Credit Card Launch Campaign',
+    year: '2024',
+    desc: 'Mobile application for real-time financial updates',
     colSpan: 'md:col-span-4',
     aspect: 'aspect-[4/5]',
-    img: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=2070&auto=format&fit=crop',
-    link: '/work/felo',
+    img: 'images/projects/P4-1.png',
+    link: '/work/finobird',
   },
 ];
 
-// --- Project Card Component with Inner Parallax ---
 // --- Project Card Component with Inner Parallax ---
 const ProjectCard = ({ project }: { project: any }) => {
   const ref = useRef(null);
@@ -137,36 +137,35 @@ const ProjectCard = ({ project }: { project: any }) => {
 
   return (
     <motion.div {...revealConfig} className={`flex flex-col gap-4 ${project.colSpan}`}>
-      {/* Wrapped the entire card in a Next.js Link */}
       <Link href={project.link || '#'} className="group block w-full">
         <div
           data-cursor="project"
           ref={ref}
-          className={`relative w-full overflow-hidden ${project.aspect} bg-muted/20`}
+          className={`relative w-full overflow-hidden ${project.aspect} bg-white/5`}
         >
           <motion.img
             style={{ y, scale: 1.05 }}
             src={project.img}
             alt={project.title}
-            // Added group-hover to trigger the scale effect when hovering anywhere on the card
             className="absolute h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-100"
           />
         </div>
-        <div className="flex w-full justify-between items-start pt-4">
+        <div className="flex w-full justify-between items-start pt-4 font-mono">
           <div>
-            <h3 className="font-display text-3xl tracking-tight text-foreground transition-opacity duration-300 group-hover:opacity-60">
+            <h3 className="font-display text-3xl tracking-tight text-white transition-opacity duration-300 group-hover:opacity-60">
               {project.title}
             </h3>
-            <p className="mt-1 text-xs text-muted uppercase">
-              {project.category} <br /> {project.desc}
+            <p className="mt-1 text-xs text-white/40 uppercase">
+              {project.category} <br /> <span className="text-white/60">{project.desc}</span>
             </p>
           </div>
-          <span className="text-xs text-muted">{project.year}</span>
+          <span className="text-xs text-white/40">{project.year}</span>
         </div>
       </Link>
     </motion.div>
   );
 };
+
 // --- Main Page Component ---
 export default function Home() {
   const [time, setTime] = useState<string>('');
@@ -189,29 +188,45 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="w-full">
+    <main className="w-full bg-[#0B0B0B] text-white selection:bg-white selection:text-black">
+      
       {/* --- NAVIGATION --- */}
-      <nav className="fixed left-0 top-0 z-50 flex w-full justify-between px-6 py-4 md:px-12 md:py-6 bg-[#0B0B0B]/70 backdrop-blur-md border-b border-white/5 transition-all">
-        <Link href="/" className="text-sm uppercase tracking-widest text-foreground">
+      <nav className="fixed left-0 top-0 z-50 flex w-full justify-between px-6 py-4 md:px-12 md:py-6 bg-[#0B0B0B]/70 backdrop-blur-md border-b border-white/5 transition-all font-mono">
+        <Link href="/" className="text-sm uppercase tracking-widest text-white hover:text-white/60 transition-colors">
           /HARSH
         </Link>
-        <div className="flex gap-8 text-sm uppercase tracking-widest text-foreground">
-          <Link href="/story" className="hover:text-muted transition-colors">
+        <div className="flex gap-8 text-sm uppercase tracking-widest text-white">
+          <Link href="/story" className="hover:text-white/60 transition-colors">
             MY STORY ↗
           </Link>
-          <Link href="/contact" className="hover:text-muted transition-colors">
+          <Link href="/contact" className="hover:text-white/60 transition-colors">
             LET'S TALK ↗
           </Link>
         </div>
       </nav>
 
+      {/* --- WORK IN PROGRESS PILL --- */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 2, duration: 0.8 }}
+        className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 rounded-full border border-white/10 bg-[#0B0B0B]/80 backdrop-blur-md px-5 py-2.5 shadow-2xl"
+      >
+        <div className="relative flex h-2 w-2 items-center justify-center">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75"></span>
+          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white"></span>
+        </div>
+        <span className="font-mono text-[10px] uppercase tracking-widest text-white/80">
+          Work in progress, stay tuned
+        </span>
+      </motion.div>
+
       {/* --- HERO SECTION --- */}
-      {/* Using a standard section instead of ParallaxSection to prevent the y-transform from pushing the bottom out of bounds, and h-[100dvh] to strictly lock the viewport height. */}
       <section className="flex h-[100dvh] w-full flex-col justify-between pt-28 pb-8 px-6 md:px-12 overflow-hidden">
         
         {/* Top Right: Location Block */}
-        <div className="flex w-full justify-end">
-          <div className="text-right text-xs uppercase text-muted">
+        <div className="flex w-full justify-end font-mono">
+          <div className="text-right text-xs uppercase text-white/40">
             <p>BASED IN BENGALURU, INDIA</p>
             <p className="mt-2">/LOCAL TIME: {time || '...'}</p>
           </div>
@@ -225,7 +240,7 @@ export default function Home() {
                 key="greeting-sequence"
                 exit={{ opacity: 0, y: -15 }}
                 transition={{ duration: 0.3, ease: 'easeOut' }}
-                className="font-display text-5xl md:text-7xl tracking-tighter text-foreground"
+                className="font-display text-5xl md:text-7xl tracking-tighter text-white"
               >
                 <Typewriter
                   onInit={(typewriter) => {
@@ -260,7 +275,7 @@ export default function Home() {
                 className="flex w-full flex-col items-center"
               >
                 {/* Intro Line */}
-                <div className="mb-2 text-sm uppercase tracking-widest text-muted text-center w-full">
+                <div className="mb-2 font-mono text-sm uppercase tracking-widest text-white/40 text-center w-full">
                   <Typewriter
                     onInit={(typewriter) => {
                       typewriter.pauseFor(300).typeString('Hii, This is').start();
@@ -273,7 +288,7 @@ export default function Home() {
                 <div
                   role="heading"
                   aria-level={1}
-                  className="font-display text-[14vw] leading-[0.85] tracking-tighter text-foreground md:text-[11vw] text-center w-full"
+                  className="font-display text-[14vw] leading-[0.85] tracking-tighter text-white md:text-[11vw] text-center w-full"
                 >
                   <Typewriter
                     onInit={(typewriter) => {
@@ -283,8 +298,8 @@ export default function Home() {
                   />
                 </div>
 
-                {/* Subtext perfectly mapped to the edges of the parent container */}
-                <div className="mt-4 flex w-full justify-between text-xs uppercase tracking-widest text-muted">
+                {/* Subtext */}
+                <div className="mt-4 font-mono flex w-full justify-between text-xs uppercase tracking-widest text-white/40">
                   <motion.span
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -305,30 +320,28 @@ export default function Home() {
           </AnimatePresence>
         </div>
 
-        {/* Bottom: Links locked precisely to the bottom of the section */}
-        <div className="flex w-full justify-between text-xs uppercase tracking-widest text-foreground">
-          <a href="#" className="hover:text-muted transition-colors">
+        {/* Bottom Links */}
+        <div className="flex w-full justify-between font-mono text-xs uppercase tracking-widest text-white">
+          <a href="#" className="hover:text-white/60 transition-colors">
             RESUME ↗
           </a>
-          <a href="#" className="hover:text-muted transition-colors">
-            BEHANCE ↗
+          <a href="https://github.com/HarshKumar-13" className="hover:text-white/60 transition-colors">
+            GITHUB ↗
           </a>
-          <a href="#" className="hover:text-muted transition-colors">
+          <a href="https://www.linkedin.com/in/harsh-k-gupta/" className="hover:text-white/60 transition-colors">
             LINKEDIN ↗
           </a>
         </div>
       </section>
 
       {/* --- BRIEF SECTION --- */}
-      {/* --- BRIEF SECTION --- */}
       <ParallaxSection className="w-full min-h-screen flex flex-col justify-center py-32 px-6 md:px-12">
         <motion.div {...revealConfig}>
-          <p className="text-sm uppercase tracking-widest text-muted mb-6">
+          <p className="font-mono text-sm uppercase tracking-widest text-white/40 mb-6">
             I CREATE EXPERIENCES THAT
           </p>
           <TypewriterOnScroll
-            // Removed max-w-5xl and added w-full. The text will now scale with md:text-[7vw] across the whole screen.
-            className="font-display text-5xl font-normal leading-[1.1] tracking-tight text-foreground md:text-[7vw] w-full"
+            className="font-display text-5xl font-normal leading-[1.1] tracking-tight text-white md:text-[7vw] w-full"
             htmlString="blend design, strategy, and a suspicious amount of coffee."
             delay={30}
           />
@@ -337,9 +350,9 @@ export default function Home() {
 
       {/* --- PROJECTS GRID --- */}
       <ParallaxSection className="w-full min-h-screen py-32 px-6 md:px-12">
-        <motion.div {...revealConfig} className="flex w-full justify-between pb-20">
-          <h2 className="text-xl uppercase text-foreground">/PROJECTS</h2>
-          <p className="max-w-xs text-right text-xs uppercase text-muted">
+        <motion.div {...revealConfig} className="flex w-full justify-between pb-20 font-mono">
+          <h2 className="text-xl uppercase text-white">/PROJECTS</h2>
+          <p className="max-w-xs text-right text-xs uppercase text-white/40">
             THINGS I MADE, BROKE, FIXED, LEARNED FROM, AND SOMEHOW LAUNCHED.
           </p>
         </motion.div>
@@ -352,16 +365,14 @@ export default function Home() {
       </ParallaxSection>
 
       {/* --- ME SECTION --- */}
-      {/* --- ME SECTION --- */}
       <ParallaxSection className="w-full min-h-screen flex flex-col justify-center py-32 px-6 md:px-12">
         <motion.div {...revealConfig} className="grid grid-cols-1 gap-12 md:grid-cols-12">
-          <div className="md:col-span-2">
-            <h2 className="text-xl uppercase text-foreground">/ME</h2>
+          <div className="md:col-span-2 font-mono">
+            <h2 className="text-xl uppercase text-white">/ME</h2>
           </div>
           <div className="md:col-span-10">
             <TypewriterOnScroll
-              // Reduced from 5.5vw to 4.5vw to scale the text down slightly
-              className="font-display text-4xl font-normal leading-[1.1] tracking-tight text-foreground md:text-[4.5vw]"
+              className="font-display text-4xl font-normal leading-[1.1] tracking-tight text-white md:text-[4.5vw]"
               htmlString="I craft with a blend of minimalism and play turning design challenges into clarity and delivering functional ✦ delightful experiences."
               delay={20}
             />
@@ -374,7 +385,7 @@ export default function Home() {
             >
               <Link
                 href="/story"
-                className="inline-block rounded-full border border-foreground bg-transparent px-8 py-4 text-xs uppercase tracking-widest text-foreground transition-all duration-500 hover:bg-foreground hover:text-background"
+                className="font-mono inline-block rounded-full border border-white bg-transparent px-8 py-4 text-xs uppercase tracking-widest text-white transition-all duration-500 hover:bg-white hover:text-black"
               >
                 MORE ABOUT ME :)
               </Link>
@@ -386,37 +397,37 @@ export default function Home() {
       {/* --- FOOTER SECTION --- */}
       <ParallaxSection id="contact" className="w-full min-h-screen flex flex-col justify-end pt-32 pb-12 px-6 md:px-12">
         <motion.div {...revealConfig} className="flex flex-col items-center justify-center my-auto">
-          <h2 className="text-center font-display text-6xl font-normal leading-[1.1] tracking-tighter text-foreground md:text-[8vw]">
+          <h2 className="text-center font-display text-6xl font-normal leading-[1.1] tracking-tighter text-white md:text-[8vw]">
             LET'S TALK,
             <br />
             <span className="normal-case tracking-tight">Craft ideas together</span>
           </h2>
-          <p className="mt-12 max-w-md text-center text-xs uppercase leading-relaxed text-muted">
+          <p className="font-mono mt-12 max-w-md text-center text-xs uppercase leading-relaxed text-white/40">
             I'M ALWAYS UP FOR MEANINGFUL DESIGN CONVERSATIONS, COLLABORATIONS, OR
             JUST A HELLO.
           </p>
           <div className="mt-10">
             <a
-              href="mailto:harshkg0813@gmail.com"
-              className="inline-block rounded-full border border-foreground bg-transparent px-10 py-4 text-xs uppercase tracking-widest text-foreground transition-all duration-500 hover:bg-foreground hover:text-background"
+              href="mailto:hello@harsh.com"
+              className="font-mono inline-block rounded-full border border-white bg-transparent px-10 py-4 text-xs uppercase tracking-widest text-white transition-all duration-500 hover:bg-white hover:text-black"
             >
-              HARSHKG0813@gmail.com
+              HELLO@HARSH.COM
             </a>
           </div>
         </motion.div>
 
         <motion.div
           {...revealConfig}
-          className="mt-20 grid grid-cols-1 gap-8 border-t border-white/10 pt-8 text-xs uppercase text-muted md:grid-cols-4"
+          className="mt-20 grid grid-cols-1 gap-8 border-t border-white/10 pt-8 font-mono text-xs uppercase text-white/40 md:grid-cols-4"
         >
           <div className="flex flex-col gap-2">
-            <a href="#" className="hover:text-foreground transition-colors">
+            <a href="#" className="hover:text-white transition-colors">
               RESUME ↗
             </a>
-            <a href="#" className="hover:text-foreground transition-colors">
+            <a href="#" className="hover:text-white transition-colors">
               BEHANCE ↗
             </a>
-            <a href="#" className="hover:text-foreground transition-colors">
+            <a href="#" className="hover:text-white transition-colors">
               LINKEDIN ↗
             </a>
           </div>

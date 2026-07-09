@@ -85,10 +85,10 @@ const CaseStudySection = ({
   </motion.div>
 );
 
-export default function ProjectDetail() {
+export default function FinoBirdProject() {
   const [time, setTime] = useState<string>('');
 
-  // Live clock for Bengaluru (Used in Footer)
+  // Live clock for Bengaluru
   useEffect(() => {
     const updateTime = () => {
       const formatter = new Intl.DateTimeFormat('en-US', {
@@ -106,7 +106,8 @@ export default function ProjectDetail() {
   }, []);
 
   return (
-    <main className="w-full bg-[#0B0B0B] text-white selection:bg-white selection:text-black min-h-[100dvh]">
+    // Base background is strictly #0B0B0B
+    <main className="w-full bg-[#0B0B0B] text-white selection:bg-white selection:text-[#0B0B0B] min-h-[100dvh]">
       
       {/* --- NAVIGATION --- */}
       <nav className="fixed left-0 top-0 z-50 flex w-full justify-between px-6 py-4 md:px-12 md:py-6 bg-[#0B0B0B]/70 backdrop-blur-md border-b border-white/5 transition-all font-mono">
@@ -131,7 +132,7 @@ export default function ProjectDetail() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="font-display text-5xl md:text-[7vw] leading-[0.9] tracking-tighter uppercase mb-12"
         >
-          Improving Young <br /> Professionals Financial <br /> Habits
+          FinoBird: Real-Time <br /> Financial Market <br /> Updates
         </motion.h1>
 
         {/* Hero Parallax Image */}
@@ -142,8 +143,8 @@ export default function ProjectDetail() {
           className="mb-12"
         >
           <ParallaxImage 
-            src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=2070&auto=format&fit=crop" 
-            alt="Felo App Mockup" 
+            src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=2070&auto=format&fit=crop" 
+            alt="FinoBird Mobile Interface" 
             className="w-full aspect-[16/9] md:aspect-[21/9]"
           />
         </motion.div>
@@ -156,20 +157,20 @@ export default function ProjectDetail() {
           className="grid grid-cols-2 md:grid-cols-4 gap-8 font-mono text-xs uppercase tracking-widest pb-8"
         >
           <div>
-            <p className="text-white/40 mb-2">/ CLIENT</p>
-            <p>Felo</p>
-          </div>
-          <div>
             <p className="text-white/40 mb-2">/ ROLE</p>
-            <p>Product Designer</p>
+            <p>UI/UX Designer</p>
           </div>
           <div>
-            <p className="text-white/40 mb-2">/ TIMELINE</p>
-            <p>12 Weeks</p>
+            <p className="text-white/40 mb-2">/ TAGS</p>
+            <p>Figma UI/UX</p>
+          </div>
+          <div>
+            <p className="text-white/40 mb-2">/ PLATFORM</p>
+            <p>Mobile App</p>
           </div>
           <div>
             <p className="text-white/40 mb-2">/ YEAR</p>
-            <p>2025</p>
+            <p>2024</p>
           </div>
         </motion.div>
       </ParallaxSection>
@@ -177,78 +178,88 @@ export default function ProjectDetail() {
       {/* --- CONTENT SECTIONS --- */}
       <ParallaxSection className="px-6 md:px-12 w-full max-w-screen-2xl mx-auto pb-32">
         
-        <CaseStudySection title="Overview">
+        <CaseStudySection title="Introduction">
           <p className="mb-6">
-            Young professionals often struggle to build healthy financial habits due to a lack of financial literacy, overwhelming interfaces of traditional banking apps, and the instant gratification loop of modern consumerism.
+            FinoBird is a mobile application designed to provide users with real-time updates on financial markets, stocks, and other trading-related information[cite: 2].
           </p>
           <p>
-            Felo is a conceptual fintech application designed to bridge the gap between intention and action. By utilizing behavioral psychology and a hyper-minimalist interface, Felo guides users towards better saving, investing, and spending habits without making them feel restricted or overwhelmed.
+            This case study will explore the design process of the FinoBird user interface (UI), focusing on the challenges and solutions implemented to create an informative and user-friendly experience[cite: 2].
           </p>
         </CaseStudySection>
 
         <CaseStudySection title="The Problem">
-          <h4 className="font-display text-3xl mb-4 text-white">A generation paralyzed by choice and debt.</h4>
+          <h4 className="font-display text-3xl mb-4 text-white">Complex data, overwhelming experiences.</h4>
           <p className="mb-6">
-            During our initial research phase, we interviewed 40 young professionals (ages 22-30) and identified three core pain points:
+            The financial markets can be complex and overwhelming for new investors or those seeking quick updates on the go[cite: 2]. Traditional methods of staying informed, such as financial news websites or brokerage platforms, can be cluttered and time-consuming to navigate[cite: 2].
           </p>
-          <ul className="flex flex-col gap-4 font-mono text-sm">
-            <li className="flex gap-4">
-              <span className="text-white/40">01.</span>
-              <span><strong>Cognitive Overload:</strong> Traditional banking apps throw too much data at the user at once, causing anxiety rather than clarity.</span>
-            </li>
-            <li className="flex gap-4">
-              <span className="text-white/40">02.</span>
-              <span><strong>Reactive Spending:</strong> Budgeting tools are inherently retroactive. They tell you what you did wrong after the fact, rather than helping you make better decisions in the moment.</span>
-            </li>
-            <li className="flex gap-4">
-              <span className="text-white/40">03.</span>
-              <span><strong>Goal Disconnect:</strong> Long-term financial goals (like buying a house) feel too abstract and distant to influence daily spending choices.</span>
-            </li>
-          </ul>
+          <p>
+            FinoBird aims to address this gap by offering a streamlined and user-centric platform for staying informed about the markets[cite: 2].
+          </p>
         </CaseStudySection>
 
         {/* Mid-Case Study Full Bleed Image */}
         <motion.div {...revealConfig} className="w-full py-16">
           <ParallaxImage 
-            src="https://images.unsplash.com/photo-1616077168079-7e09a6a38f4d?q=80&w=2069&auto=format&fit=crop" 
-            alt="Wireframing process" 
+            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop" 
+            alt="Mobile UI Design Process" 
             className="w-full aspect-[4/3] md:aspect-video grayscale hover:grayscale-0 transition-all duration-700"
           />
           <p className="font-mono text-xs uppercase tracking-widest text-white/40 mt-4 text-center">
-            / Early stage wireframing and user journey mapping
+            / Streamlining complex financial data into digestible UI components
           </p>
         </motion.div>
 
-        <CaseStudySection title="The Solution">
-          <p className="mb-6">
-            Instead of building just another budgeting app, we focused on creating a "financial copilot." The interface strips away complex charts in favor of simple, actionable language. 
-          </p>
-          <p>
-            We introduced "Proactive Friction" — a feature that gently pauses impulsive purchases over a certain threshold and reminds the user of their immediate financial goals, transforming a potential regret into an intentional decision.
-          </p>
+        <CaseStudySection title="Design Goals">
+          <ul className="flex flex-col gap-6 font-mono text-sm">
+            <li className="flex flex-col md:flex-row gap-4 md:gap-8 border-b border-white/5 pb-6">
+              <span className="text-white/40 min-w-[150px]">/ CLARITY</span>
+              <span className="text-base font-sans text-white/80">Present financial data and updates in a clear, concise, and easy-to-understand manner[cite: 2].</span>
+            </li>
+            <li className="flex flex-col md:flex-row gap-4 md:gap-8 border-b border-white/5 pb-6">
+              <span className="text-white/40 min-w-[150px]">/ CUSTOMIZATION</span>
+              <span className="text-base font-sans text-white/80">Allow users to personalize the app to their specific interests and investment goals[cite: 2].</span>
+            </li>
+            <li className="flex flex-col md:flex-row gap-4 md:gap-8 border-b border-white/5 pb-6">
+              <span className="text-white/40 min-w-[150px]">/ ACCESSIBILITY</span>
+              <span className="text-base font-sans text-white/80">Ensure the UI is accessible to users with varying levels of financial knowledge[cite: 2].</span>
+            </li>
+            <li className="flex flex-col md:flex-row gap-4 md:gap-8">
+              <span className="text-white/40 min-w-[150px]">/ REAL-TIME</span>
+              <span className="text-base font-sans text-white/80">Provide users with up-to-date information on markets, stocks, and other relevant news[cite: 2].</span>
+            </li>
+          </ul>
         </CaseStudySection>
 
-        {/* Design System / Screens Grid */}
-        <motion.div {...revealConfig} className="py-16 border-t border-white/10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <ParallaxImage src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop" alt="Screen 1" className="w-full aspect-[9/19] rounded-lg" />
-            <div className="md:-translate-y-12">
-               <ParallaxImage src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=2070&auto=format&fit=crop" alt="Screen 2" className="w-full aspect-[9/19] rounded-lg" />
-            </div>
-            <ParallaxImage src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=2070&auto=format&fit=crop" alt="Screen 3" className="w-full aspect-[9/19] rounded-lg" />
-          </div>
-        </motion.div>
+        <CaseStudySection title="Design Solutions">
+          <p className="mb-6">
+            To achieve our design goals, we implemented several key features focused on usability and personalization:
+          </p>
+          <ul className="list-disc pl-5 flex flex-col gap-4">
+            <li>
+              <strong>Simple and Intuitive Interface:</strong> The FinoBird UI prioritizes a clean and clutter-free layout[cite: 2]. Easy-to-navigate menus and clear information hierarchy will allow users to find the information they need quickly[cite: 2].
+            </li>
+            <li>
+              <strong>Personalized Watchlists:</strong> Users can create personalized watchlists to track specific stocks, indices, or market sectors[cite: 2].
+            </li>
+            <li>
+              <strong>Push Notifications:</strong> Users can opt-in for push notifications for important market events, stock price movements, or breaking financial news[cite: 2].
+            </li>
+            <li>
+              <strong>Financial Glossary:</strong> Integrate a built-in financial glossary to explain financial terms and concepts within the app, improving accessibility for new investors[cite: 2].
+            </li>
+          </ul>
+        </CaseStudySection>
 
       </ParallaxSection>
 
       {/* --- NEXT PROJECT CTA --- */}
       <ParallaxSection className="w-full flex justify-center py-32 border-t border-white/10">
         <Link 
-          href="/work/next-project"
+          href="/work/daddy-and-jones"
           className="group flex flex-col items-center font-mono text-xs uppercase tracking-widest text-white hover:text-white/60 transition-colors"
         >
           <span className="mb-4 text-white/40">/ UP NEXT</span>
-          <div className="rounded-full border border-white px-10 py-5 transition-all duration-500 group-hover:bg-white group-hover:text-black">
+          <div className="rounded-full border border-white px-10 py-5 transition-all duration-500 group-hover:bg-white group-hover:text-[#0B0B0B]">
             VIEW NEXT PROJECT ↗
           </div>
         </Link>
