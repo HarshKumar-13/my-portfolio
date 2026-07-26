@@ -100,7 +100,7 @@ const projects = [
     desc: 'Beauty E-Commerce Homepage & CRO Strategy',
     colSpan: 'md:col-span-4',
     aspect: 'aspect-[4/5]',
-    img: 'images/projects/P2-2.png',
+    img: 'images/projects/P2-1.png',
     link: '/work/otieno',
   },
   {

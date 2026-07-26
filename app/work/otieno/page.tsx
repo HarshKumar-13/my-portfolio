@@ -131,7 +131,7 @@ export default function OtienoProject() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="font-display text-5xl md:text-[7vw] leading-[0.9] tracking-tighter uppercase mb-12"
         >
-          Otieno E-Commerce <br /> Beauty Homepage & <br /> CRO Strategy
+          Otieno E-Commerce
         </motion.h1>
 
         {/* Hero Parallax Image - Amber Bottles */}
@@ -142,7 +142,7 @@ export default function OtienoProject() {
           className="mb-12"
         >
           <ParallaxImage 
-            src="/images/projects/P2-1.png" 
+            src="/images/projects/P2-2.png" 
             alt="Otieno Amber Bottles Hero" 
             className="w-full aspect-[16/9] md:aspect-[21/9]"
           />
@@ -177,70 +177,175 @@ export default function OtienoProject() {
       {/* --- CONTENT SECTIONS --- */}
       <ParallaxSection className="px-6 md:px-12 w-full max-w-screen-2xl mx-auto pb-32">
         
-        <CaseStudySection title="The Objective">
+        {/* Section 1: Problem */}
+        <CaseStudySection title="Problem">
           <p className="mb-6">
-            The primary goal was to design a highly engaging homepage for an e-commerce beauty brand with a strict focus on Conversion Rate Optimization (CRO). 
+            The brand needed an e-commerce experience that reflected its premium positioning while making product discovery simple and intuitive.
           </p>
           <p>
-            The strategy revolved around highlighting their hero product—the All-in-One Hair Oil—while creating a seamless, trustworthy browsing experience that gently pushes users toward discovery and purchase without feeling overly promotional.
+            The existing shopping journey lacked a clear content hierarchy, making it difficult for users to quickly understand product benefits, ingredients, and use cases. The objective was to create a modern shopping experience that balanced storytelling with conversion.
           </p>
         </CaseStudySection>
 
-        <CaseStudySection title="Hero & Discovery">
-          <h4 className="font-display text-3xl mb-4 text-white">"Glow Naturally with Our All-in-One Hair Oil."</h4>
+        {/* Section 2: Challenge */}
+        <CaseStudySection title="Challenge">
           <p className="mb-6">
-            The first impression is critical for conversion. We utilized a visually rich, dark-themed background paired with amber glass bottles to establish a premium, natural aesthetic. 
+            Designing for beauty e-commerce requires balancing two priorities: creating an emotional brand experience while supporting efficient product discovery. 
           </p>
-          <ul className="flex flex-col gap-4 font-mono text-sm">
-            <li className="flex gap-4">
-              <span className="text-white/40">01.</span>
-              <span><strong>Immediate Focus:</strong> Putting the flagship product front and center reduces cognitive load and directs user attention immediately.</span>
-            </li>
-            <li className="flex gap-4">
-              <span className="text-white/40">02.</span>
-              <span><strong>Scannability:</strong> Further down the page, product listings were designed for high visibility and price transparency, making comparison effortless.</span>
-            </li>
-          </ul>
+          <p>
+            The challenge was to present educational content, product information, and purchasing actions in a way that felt effortless without overwhelming users or compromising the premium aesthetic.
+          </p>
+        </CaseStudySection>
+
+        {/* Section 3: My Design Process (Kept from previous flow) */}
+        <CaseStudySection title="My Design Process">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 font-mono text-xs uppercase tracking-widest mt-4">
+            <div className="flex flex-col border-l border-white/20 pl-4 py-2">
+              <span className="text-white mb-8">DISCOVER<br/><span className="text-white/40">PHASE(1)</span></span>
+              <ul className="text-white/60 space-y-2">
+                <li>CHALLENGES</li>
+                <li>INTERVIEWS</li>
+                <li>PRIMARY RESEARCH</li>
+              </ul>
+            </div>
+            <div className="flex flex-col border-l border-white/20 pl-4 py-2">
+              <span className="text-white mb-8">DEFINE<br/><span className="text-white/40">PHASE(2)</span></span>
+              <ul className="text-white/60 space-y-2">
+                <li>SYNTHESIZE INSIGHTS</li>
+                <li>STRATEGY PLANNING</li>
+                <li>USER JOURNEY</li>
+              </ul>
+            </div>
+            <div className="flex flex-col border-l border-white/20 pl-4 py-2">
+              <span className="text-white mb-8">DEVELOP<br/><span className="text-white/40">PHASE(3)</span></span>
+              <ul className="text-white/60 space-y-2">
+                <li>BRAINSTORM IDEAS</li>
+                <li>DESIGNS ITERATIONS</li>
+                <li>FEEDBACKS</li>
+              </ul>
+            </div>
+            <div className="flex flex-col border-l border-white/20 pl-4 py-2">
+              <span className="text-white mb-8">DELIVER<br/><span className="text-white/40">PHASE(4)</span></span>
+              <ul className="text-white/60 space-y-2">
+                <li>PROTOTYPE</li>
+                <li>TESTING</li>
+                <li>FINAL SOLUTION</li>
+              </ul>
+            </div>
+          </div>
+        </CaseStudySection>
+
+        {/* Section 4: Research */}
+        <CaseStudySection title="Research">
+          <p className="mb-6">
+            A competitive review of leading beauty and skincare brands was conducted to understand common UX patterns and user expectations. The research focused on homepage structure, product listing layouts, information hierarchy, navigation patterns, and trust-building elements.
+          </p>
+          <p>
+            The findings showed that users primarily look for product benefits, key ingredients, pricing, and suitability before exploring detailed descriptions. These insights informed the content hierarchy across the entire experience.
+          </p>
+        </CaseStudySection>
+
+        {/* Section 5: Brainstorming */}
+        <CaseStudySection title="Brainstorming">
+          <p className="mb-6">
+            The initial exploration focused on defining the right balance between editorial storytelling and commerce. Multiple layout directions were explored to determine how users could transition naturally from learning about the brand to discovering products.
+          </p>
+          <p>
+            The content was grouped into logical sections, unnecessary distractions were removed, and product information was progressively disclosed to reduce cognitive load while maintaining engagement throughout the browsing experience.
+          </p>
         </CaseStudySection>
 
         {/* Mid-Case Study Full Bleed Image */}
         <motion.div {...revealConfig} className="w-full py-16">
           <ParallaxImage 
-            src="/images/projects/P2-3.png" 
+            src="/images/projects/P2-3.webp" 
             alt="Skincare Texture and Minimalism" 
             className="w-full aspect-[4/3] md:aspect-video grayscale hover:grayscale-0 transition-all duration-700"
           />
-          <p className="font-mono text-xs uppercase tracking-widest text-white/40 mt-4 text-center">
-            / Highlighting clean formulations and sustainable sourcing
-          </p>
         </motion.div>
 
-        <CaseStudySection title="Building Trust">
+        {/* Section 6: Design Strategy */}
+        <CaseStudySection title="Design Strategy">
+          <p className="mb-8">The design strategy centered around three core principles:</p>
+          <ul className="flex flex-col gap-6 font-mono text-sm">
+            <li className="flex flex-col md:flex-row gap-4 md:gap-8 border-b border-white/5 pb-6">
+              <span className="text-white/40 min-w-[200px]">/ CLEAR INFO HIERARCHY</span>
+              <span className="text-base font-sans text-white/80">Prioritize essential information such as product imagery, benefits, pricing, and calls-to-action to support faster decision-making.</span>
+            </li>
+            <li className="flex flex-col md:flex-row gap-4 md:gap-8 border-b border-white/5 pb-6">
+              <span className="text-white/40 min-w-[200px]">/ GUIDED DISCOVERY</span>
+              <span className="text-base font-sans text-white/80">Structure the experience to gradually introduce the brand before leading users toward featured collections and product exploration.</span>
+            </li>
+            <li className="flex flex-col md:flex-row gap-4 md:gap-8">
+              <span className="text-white/40 min-w-[200px]">/ CONSISTENT UX</span>
+              <span className="text-base font-sans text-white/80">Establish a unified design system with consistent spacing, typography, color usage, and reusable components to create a cohesive experience across all pages.</span>
+            </li>
+          </ul>
+        </CaseStudySection>
+
+        {/* Section 7: Design Iterations */}
+        <CaseStudySection title="Design Iterations">
           <p className="mb-6">
-            A beautiful site isn't enough; users need to trust the products touching their skin. We designed a dedicated "Brand Philosophy" section utilizing soft serif typography to communicate key USPs: Clean Formulations, Always Vegan, Made in India, and Dermatologically Tested.
+            Several iterations were explored to refine the balance between visual storytelling and usability. Product cards were adjusted to improve readability, spacing was optimized to create a clearer visual hierarchy, and content density was reduced to make browsing feel more comfortable.
           </p>
           <p>
-            By clearly addressing buyer objections upfront and appealing to conscious consumers, we significantly strengthened brand identity and improved conversion intent. This was backed by a dedicated testimonial section utilizing real user imagery to provide vital social proof.
+            Homepage sections were repeatedly refined to improve content flow, ensuring users could move naturally from brand messaging to product discovery without feeling interrupted or overwhelmed.
           </p>
         </CaseStudySection>
 
-        {/* Aesthetics Grid */}
+        {/* Two Horizontal Images */}
         <motion.div {...revealConfig} className="py-16 border-t border-white/10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <ParallaxImage src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=1974&auto=format&fit=crop" alt="Skincare Minimal 1" className="w-full aspect-[9/19] rounded-lg" />
-            <div className="md:-translate-y-12">
-               <ParallaxImage src="https://images.unsplash.com/photo-1615397323758-1f19c9e88419?q=80&w=1974&auto=format&fit=crop" alt="Skincare Minimal 2" className="w-full aspect-[9/19] rounded-lg" />
-            </div>
-            <ParallaxImage src="https://images.unsplash.com/photo-1599305090598-fe179d501227?q=80&w=1976&auto=format&fit=crop" alt="Skincare Minimal 3" className="w-full aspect-[9/19] rounded-lg" />
+          <div className="flex flex-col gap-8">
+            <ParallaxImage 
+              src="/images/projects/P2-4.png" 
+              alt="Design Iteration 1" 
+              className="w-full aspect-[21/9] rounded-sm" 
+            />
+            <ParallaxImage 
+              src="/images/projects/P2-5.png" 
+              alt="Design Iteration 2" 
+              className="w-full aspect-[21/9] rounded-sm" 
+            />
           </div>
         </motion.div>
+
+        {/* Section 8: Visual Direction */}
+        <CaseStudySection title="Visual Direction">
+          <p className="mb-6">
+            The visual language draws inspiration from premium skincare packaging and natural ingredients. A warm earthy palette, refined typography, generous whitespace, and high-quality product imagery establish a calm, sophisticated aesthetic while keeping the products at the center of attention.
+          </p>
+          <p>
+            The interface emphasizes simplicity and consistency, allowing the visual identity to reinforce trust without competing with the shopping experience.
+          </p>
+        </CaseStudySection>
+
+        {/* Aesthetics Grid (Moved under Visual Direction for logical flow) */}
+        <motion.div {...revealConfig} className="py-16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <ParallaxImage src="/images/projects/P2-6.png" alt="Skincare Minimal 1" className="w-full aspect-[9/19] rounded-lg" />
+            <div className="md:-translate-y-12">
+               <ParallaxImage src="/images/projects/P2-7.png" alt="Skincare Minimal 2" className="w-full aspect-[9/19] rounded-lg" />
+            </div>
+            <ParallaxImage src="/images/projects/P2-8.png" alt="Skincare Minimal 3" className="w-full aspect-[9/19] rounded-lg" />
+          </div>
+        </motion.div>
+
+        {/* Section 9: Impact */}
+        <CaseStudySection title="Impact">
+          <p className="mb-6">
+            The final design delivers a premium, conversion-focused shopping experience that improves product discoverability through a clear information hierarchy and intuitive navigation. 
+          </p>
+          <p>
+            By simplifying content presentation and reducing unnecessary friction, the interface enables users to explore products with greater confidence while reinforcing the brand's premium identity.
+          </p>
+        </CaseStudySection>
 
       </ParallaxSection>
 
       {/* --- NEXT PROJECT CTA --- */}
       <ParallaxSection className="w-full flex justify-center py-32 border-t border-white/10">
         <Link 
-          href="/work/cashfree"
+          href="/work/artificium"
           className="group flex flex-col items-center font-mono text-xs uppercase tracking-widest text-white hover:text-white/60 transition-colors"
         >
           <span className="mb-4 text-white/40">/ UP NEXT</span>
